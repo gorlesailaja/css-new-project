@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlowCare – Clean Skincare</title>
+  <meta name="description" content="GlowCare — a clean, modern skincare landing page template. Showcase products, routines, and customer love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+     :root{
+      --bg:#ffffff;
+      --text:#121417;
+      --muted:#5f6b7a;
+      --primary:#83e1c3; /* mint */
+      --primary-600:#3ecaa1;
+      --accent:#ffd5e1; /* blush */
+      --border:#e7eaee;
+      --card:#f8fafb;
+      --shadow: 0 10px 30px rgba(16,24,40,.08);
+      --radius:20px;
+    } 
+    *{box-sizing:border-box}
+    html,body{margin:0;
+              padding:0;
+              font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+              color:var(--text);
+              background:var(--bg)}
+    img{
+      max-width:100%;
+        display:block}
+    a{
+      color:inherit;
+      text-decoration:none}
+    .container{
+             width:min(1100px,92%);
+             margin-inline:auto}
+    .btn{
+      display:inline-flex;
+      gap:.5rem;align-items:center;
+      justify-content:center;
+      padding:.9rem 1.2rem;
+      border-radius:999px;
+      border:1px solid var(--text);background:var(--text);
+      color:#fff;
+      font-weight:600;
+      transition:.25s ease;
+      box-shadow:var(--shadow)}
+    .btn:hover{
+      transform:translateY(-2px);
+      opacity:.95}
+    .btn.outline{
+      background:transparent;
+      color:var(--text);
+      border-color:var(--border);
+      box-shadow:none}
+    .pill{
+      display:inline-block;
+      padding:.35rem .75rem;
+      border-radius:999px;
+      background:var(--accent);
+      font-weight:600;color:#7a3f52;
+      font-size:.85rem}
+    .grid{
+      display:grid;
+      gap:1.25rem}
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(255,255,255,.8);
+      backdrop-filter:saturate(1.2) blur(10px);
+      border-bottom:1px solid var(--border)}
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:.9rem 0}
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      font-weight:700;
+      letter-spacing:.3px}
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),#b2f0df);
+      display:grid;
+      place-items:center;
+      box-shadow:var(--shadow)}
+    .logo svg{
+      width:22px;
+      height:22px}
+    nav ul{
+      display:flex;
+      gap:1.2rem;
+      list-style:none;
+      padding:0;margin:0}
+    nav a{
+      font-weight:500;
+      color:#334155}
+    .nav-cta{
+      display:flex;
+      gap:.6rem}
+    .hamburger{
+      display:none;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:.55rem;
+      background:#fff}
+
+    /* Mobile menu */
+    .mobile{
+      display:none;
+      border-top:1px solid var(--border);padding:1rem 0}
+    .mobile a{
+      display:block;
+      padding:.6rem 0;
+      color:#334155}
+
+    /* Hero */
+    .hero{padding:64px 0 24px}
+    .hero-inner{
+      display:grid;
+      gap:2rem;
+      grid-template-columns:1.2fr .8fr;
+      align-items:center}
+    .hero h1{
+      font-size:clamp(2rem,4vw,3rem);
+      line-height:1.1;margin:.4rem 0 1rem}
+    .hero p{
+      color:var(--muted);
+      font-size:1.05rem}
+    .hero .actions{
+      display:flex;
+      gap:.8rem;
+      flex-wrap:wrap;
+      margin-top:1rem}
+    .hero .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:1rem}
+    .hero .media{
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow)}
+
+    /* Feature cards */
+    .features{padding:40px 0}
+    .features .grid{grid-template-columns:repeat(3,1fr)}
+    .feature{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:1.2rem;
+      box-shadow:var(--shadow)}
+    .feature h3{margin:.6rem 0 .4rem}
+    .feature p{color:var(--muted)}
+
+    /* Products */
+    .products{padding:24px 0 40px}
+    .section-head{
+      display:flex;align-items:end;
+      justify-content:space-between;
+      margin-bottom:1rem}
+    .section-head h2{margin:0}
+    .products .grid{grid-template-columns:repeat(3,1fr)}
+    .card{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column}
+    .card .content{padding:1rem}
+    .price{font-weight:700}
+    .badge{
+      font-size:.75rem;
+      background:#ecfeff;
+      color:#075985;
+      padding:.25rem .5rem;
+      border-radius:999px;
+      border:1px solid #cffafe}
+    .card .actions{
+      display:flex;
+      gap:.5rem;
+      margin-top:auto;
+      padding:1rem}
+
+    /* Routine */
+    .routine{padding:40px 0}
+    .steps{grid-template-columns:repeat(4,1fr)}
+    .step{
+      background:linear-gradient(180deg,#fff, #f9fbfb);
+      border:1px solid var(--border);
+      padding:1.2rem;
+      border-radius:18px}
+    .step .num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      background:var(--primary);
+      color:#053d2f}
+    .step p{color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{padding:40px 0}
+    .testimonial{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1.2rem;
+      box-shadow:var(--shadow)}
+    .t-grid{grid-template-columns:repeat(3,1fr)}
+
+    /* FAQ */
+    .faq{padding:36px 0}
+    details{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:1rem;
+      background:#fff}
+    details+details{margin-top:.8rem}
+    summary{cursor:pointer;font-weight:600}
+    details p{
+      color:var(--muted);
+      margin:.6rem 0 0}
+
+    /* Newsletter */
+    .cta{padding:40px 0}
+    .cta .wrap{
+      background:linear-gradient(135deg,var(--primary),#d0ffee);
+      border:1px solid #bff5e6;
+      border-radius:24px;
+      padding:2rem;
+      display:grid;
+      gap:1rem;
+      grid-template-columns:1.2fr .8fr;
+      align-items:center}
+    .cta form{
+      display:flex;
+      gap:.6rem}
+    .input{
+      flex:1;
+      border:1px solid var(--border);border-radius:999px;
+      padding:.85rem 1rem;
+      outline:none}
+
+    /* Footer */
+    footer{
+      margin-top:40px;
+      border-top:1px solid var(--border);
+      padding:28px 0;
+      color:#475569}
+    .f-grid{
+      display:grid;
+      gap:1.25rem;
+      grid-template-columns:2fr 1fr 1fr 1fr}
+    .subtle{color:#64748b}
+    .social{
+      display:flex;
+      gap:.6rem}
+    .social a{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:.55rem;
+      background:#fff}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-inner{grid-template-columns:1fr}
+
+
+
+      
+      .features .grid,.products .grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .t-grid{grid-template-columns:1fr 1fr}
+      .cta .wrap{grid-template-columns:1fr}
+      .f-grid{grid-template-columns:1fr 1fr}
+      nav ul{display:none}
+      .hamburger{display:block}
+      .mobile{display:none}
+      .nav-cta{display:none}
+    }
+    @media (max-width: 560px){
+      .features .grid,.products .grid,.steps,.t-grid,.f-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c3-1 5-5 8-5s5 4 8 5-3 9-8 9-11-8-8-9Z" stroke="#053d2f" stroke-width="1.5"/></svg>
+        </span>
+        GlowCare
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#routine">Routine</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn outline" href="#newsletter">Subscribe</a>
+        <a class="btn" href="#products">Shop Now</a>
+      </div>
+      <button class="hamburger" aria-label="Open Menu" id="menuBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="container mobile" id="mobileMenu" aria-label="Mobile Menu">
+      <a href="#products">Products</a>
+      <a href="#routine">Routine</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#products" style="margin-top:.6rem;">Shop Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-inner">
+      <div>
+        <span class="pill">Dermatologist-approved • Vegan • Cruelty‑free</span>
+        <h1>Skin that glows from routine, not filters.</h1>
+        <p>Meet GlowCare — gentle, effective formulas designed for everyday radiance. Clean ingredients, clear results.</p>
+        <div class="actions">
+          <a class="btn" href="#products">Shop Bestsellers</a>
+          <a class="btn outline" href="#routine">Build Your Routine</a>
+        </div>
+        <div class="card" style="margin-top:1.2rem;display:flex;gap:1rem;align-items:center;">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.yYEC7f6OnHJewRsSy9ZbkQHaFk?pid=Api&P=0&h=180" alt="Skincare bottles" style="width:110px;height:90px;object-fit:cover;border-radius:14px;">
+          <div>
+            <strong>Free Shipping</strong>
+            <p class="subtle" style="margin:.25rem 0 0">On orders over ₹999 • 30‑day returns</p>
+          </div>
+        </div>
+      </div>
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1200&auto=format&fit=crop" alt="Model with glowing skin" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features container" aria-labelledby="features-title">
+    <h2 id="features-title" style="margin-bottom:1rem">Why GlowCare</h2>
+    <div class="grid">
+      <div class="feature">
+        <span class="badge">No parabens</span>
+        <h3>Clean Ingredients</h3>
+        <p>We avoid harsh additives and prioritize skin-safe, effective actives your skin will love.</p>
+      </div>
+      <div class="feature">
+        <span class="badge">Derm-tested</span>
+        <h3>Proven Results</h3>
+        <p>Clinically-backed formulas that brighten, hydrate, and protect—visible results in 2–4 weeks.</p>
+      </div>
+      <div class="feature">
+        <span class="badge">Eco-pack</span>
+        <h3>Planet Friendly</h3>
+        <p>Recyclable packaging and carbon‑aware shipping to reduce our footprint.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products container" aria-labelledby="products-title">
+    <div class="section-head">
+      <div>
+        <span class="pill">Bestsellers</span>
+        <h2 id="products-title">Shop Our Favorites</h2>
+      </div>
+      <a class="btn outline" href="#">View All</a>
+    </div>
+
+    <div class="grid">
+      <!-- Product Card -->
+      <article class="card" aria-label="Vitamin C Serum">
+        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=800&auto=format&fit=crop" alt="Vitamin C serum" />
+        <div class="content">
+          <h3>Vitamin C Serum 10%</h3>
+          <p class="subtle">Brightens dull skin • 30ml</p>
+          <p class="price">₹799</p>
+        </div>
+        <div class="actions">
+          <button class="btn" aria-label="Add Vitamin C Serum to cart">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Hydrating Cleanser">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.iK1vfNMfeF2hZSMMIIF3wgHaHa?pid=Api&P=0&h=180" alt="Hydrating cleanser" />
+        <div class="content">
+          <h3>Hydrating Cleanser</h3>
+          <p class="subtle">Gentle • pH balanced • 200ml</p>
+          <p class="price">₹499</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Daily Sunscreen SPF 50">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" alt="Sunscreen" />
+        <div class="content">
+          <h3>Daily Sunscreen SPF 50</h3>
+          <p class="subtle">UVA/UVB • No white cast • 50g</p>
+          <p class="price">₹699</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Niacinamide Toner">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.tKdcpdqAiA3X7B0H3dheEAHaHa?pid=Api&P=0&h=180" alt="Toner bottle" />
+        <div class="content">
+          <h3>Niacinamide Toner 5%</h3>
+          <p class="subtle">Refines pores • 150ml</p>
+          <p class="price">₹549</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Ceramide Moisturizer">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.LiUYIbXU6JpN5Dmz9AadQgHaHa?pid=Api&P=0&h=180" alt="Moisturizer jar" />
+        <div class="content">
+          <h3>Ceramide Moisturizer</h3>
+          <p class="subtle">Strengthens barrier • 50g</p>
+          <p class="price">₹849</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Overnight Repair Mask">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop" alt="Overnight mask" />
+        <div class="content">
+          <h3>Overnight Repair Mask</h3>
+          <p class="subtle">Deep hydration • 60g</p>
+          <p class="price">₹999</p>
+        </div>
+        <div class="actions">
+          <button class="btn">Add to Cart</button>
+          <button class="btn outline">Details</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Routine -->
+  <section id="routine" class="routine container" aria-labelledby="routine-title">
+    <span class="pill">Simple 4‑step</span>
+    <h2 id="routine-title">Your Daily Routine</h2>
+    <div class="grid steps" style="margin-top:1rem">
+      <div class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Cleanse</h3>
+        <p>Use a gentle cleanser to remove impurities without stripping your barrier.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Treat</h3>
+        <p>Apply serums (Vitamin C AM, Retinol PM) on damp skin for better absorption.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Moisturize</h3>
+        <p>Seal hydration with a ceramide cream to keep your barrier happy.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">4</div>
+        <h3>Protect</h3>
+        <p>Finish with broad‑spectrum SPF 50 every morning, rain or shine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="testimonials container" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" style="margin-bottom:1rem">What Customers Say</h2>
+    <div class="grid t-grid">
+      <figure class="testimonial">
+        <blockquote>“My skin tone looks more even and the glow is real. The Vitamin C is a keeper!”</blockquote>
+        <figcaption class="subtle" style="margin-top:.6rem">— Aisha, Mumbai</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>“Finally a sunscreen that doesn’t sting or leave a white cast. Love the texture.”</blockquote>
+        <figcaption class="subtle" style="margin-top:.6rem">— Ravi, Hyderabad</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>“Barrier feels stronger and less redness after 2 weeks on the ceramide cream.”</blockquote>
+        <figcaption class="subtle" style="margin-top:.6rem">— Sneha, Bengaluru</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq container" aria-labelledby="faq-title">
+    <h2 id="faq-title" style="margin-bottom:1rem">Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Are your products suitable for sensitive skin?</summary>
+      <p>Yes. We formulate without fragrance and known irritants, and each product undergoes sensitivity testing.</p>
+    </details>
+    <details>
+      <summary>Do you ship across India?</summary>
+      <p>We ship pan‑India within 3–6 business days. Free shipping above ₹999.</p>
+    </details>
+    <details>
+      <summary>Is this template free to use?</summary>
+      <p>Yes! You can use and modify this template for personal or commercial projects.</p>
+    </details>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section id="newsletter" class="cta container" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <span class="pill">Get 10% off</span>
+        <h2 id="cta-title" style="margin:.4rem 0 0">Join our newsletter</h2>
+        <p class="subtle">Be the first to know about new launches and exclusive offers.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks for subscribing!')" aria-label="Newsletter signup form">
+        <input class="input" type="email" placeholder="Enter your email" required aria-label="Email"/>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>  
+  </section>
+
+<!-- Footer -->
+  <footer>
+    <div class="container f-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.5rem">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c3-1 5-5 8-5s5 4 8 5-3 9-8 9-11-8-8-9Z" stroke="#053d2f" stroke-width="1.5"/></svg>
+          </span>
+          GlowCare
+        </div>
+        <p class="subtle">Clean, effective skincare. © <span id="year"></span> GlowCare.</p>
+      </div>
+      <div>
+        <strong>Shop</strong>
+        <ul class="subtle" style="list-style:none;padding:0;margin:.6rem 0 0;line-height:1.9">
+          <li><a href="#products">Bestsellers</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <ul class="subtle" style="list-style:none;padding:0;margin:.6rem 0 0;line-height:1.9">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Connect</strong>
+        <div class="social" style="margin-top:.6rem">
+          <a href="#" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#0f172a"/><circle cx="12" cy="12" r="4" stroke="#0f172a"/><circle cx="17.5" cy="6.5" r="1" fill="#0f172a"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5c-.6.3-1.3.5-2 .6.7-.4 1.2-1 1.5-1.8-.7.4-1.5.7-2.3.9A3.5 3.5 0 0 0 8.5 9c0 .3 0 .6.1.9A9.8 9.8 0 0 1 4 6.8a3.5 3.5 0 0 0 1.1 4.7c-.5 0-1-.1-1.4-.4 0 1.7 1.2 3.1 2.8 3.4-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.4 1.9 2.4 3.5 2.5A7 7 0 0 1 4 18.3a9.9 9.9 0 0 0 5.3 1.6c6.3 0 9.7-5.3 9.7-9.8v-.4c.7-.5 1.3-1.1 2-1.8Z" stroke="#0f172a"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="18" height="10" rx="3" stroke="#0f172a"/><path d="M10 9.5v5l4-2.5-4-2.5Z" fill="#0f172a"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
